@@ -40,4 +40,9 @@ export class InventoryPage {
   async expectCartCount(count: number) {
     await expect(this.cartBadge).toHaveText(String(count));
   }
+  async priceOf(productName: string): Promise<string> {
+    const price = this.items.filter({ hasText: productName }).getByTestId('inventory-item-price');
+    await expect(price).toBeVisible();
+    return (await price.textContent()) ?? '';
+  }
 }

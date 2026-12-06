@@ -21,6 +21,11 @@ export default defineConfig({
   },
 
   projects: [
+    {
+      name: 'triage',
+      testDir: './tests/triage',
+      use: { ...devices['Desktop Chrome'], baseURL: env.uiBaseUrl },
+    },
     // One UI project per app, generated from src/config/apps.ts
 
     //  {
