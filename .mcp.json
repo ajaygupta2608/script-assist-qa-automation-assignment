@@ -1,0 +1,12 @@
+{
+	"mcpServers": {
+		"Playwright AI Assistant": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"@playwright/mcp@latest"
+			]
+		}
+	}
+}
