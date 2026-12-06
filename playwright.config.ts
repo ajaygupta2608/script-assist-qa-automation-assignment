@@ -23,11 +23,11 @@ export default defineConfig({
   projects: [
     // One UI project per app, generated from src/config/apps.ts
 
-  //  {
-  //   name: 'ui',
-  //   testDir: './tests/ui',
-  //   use: { ...devices['Desktop Chrome'], baseURL: env.uiBaseUrl },
-  // },
+    //  {
+    //   name: 'ui',
+    //   testDir: './tests/ui',
+    //   use: { ...devices['Desktop Chrome'], baseURL: env.uiBaseUrl },
+    // },
     ...selectedApps().map((app) => ({
       name: app.name,
       testDir: app.testDir,

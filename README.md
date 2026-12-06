@@ -65,9 +65,51 @@ These are kept separate from the regular test count.
 1. All products show the same image.
 2. Sorting by price does not reorder products.
 
-## Still to add
+## Run by app, project, tag and role
 
-- How to run by role and by app (Part 4)
-- Steps to onboard a third app (Part 4)
-- CI badge and link to a green run (Part 5)
-- Design decisions and what I would do with more time (end)npm run format
+```bash
+npm run test:saucedemo                    # one app (same as APP=saucedemo)
+npm run test:todomvc                      # one app
+npm run test:api                          # API project only
+npx playwright test --grep @smoke         # by tag
+npx playwright test --grep @regression    # by tag
+```
+
+Cross-platform app selection is done with `cross-env`, for example
+`cross-env APP=todomvc playwright test`.
+
+Roles (Sauce Demo only) are chosen per test or per file:
+
+```ts
+test.use({ role: 'standard' }); // 'standard' | 'problem' | 'performance_glitch'
+```
+
+With no role set, a test starts logged out. The role fixture logs in once per
+role per worker and reuses the saved `storageState`.
+
+## How to onboard a third app
+
+Example: adding an app called `shop`. No change to `playwright.config.ts` is needed,
+because projects are generated from `src/config/apps.ts`.
+
+1. **Register the app** in `src/config/apps.ts`:
+   - add `'shop'` to the `AppName` type
+   - add an entry to the `apps` object with `baseUrl`, `testDir: './tests/shop'`,
+     `tags` and `roles`
+2. **Add config values** to `.env.example` (for example `SHOP_BASE_URL`) and read
+   them in the app entry. Put any credentials in `.env` and in GitHub Secrets.
+   Never commit them.
+3. **Create page objects** in `src/pages/shop/`, using role, label or test-id
+   locators and web-first assertions.
+4. **Create a fixture** in `src/fixtures/shop.ts` that builds the page objects
+   (copy `src/fixtures/todomvc.ts` as a starting point).
+5. **Write tests** in `tests/shop/`. Tag each one `@smoke` or `@regression`.
+6. **Add an npm script** in `package.json`:
+   `"test:shop": "cross-env APP=shop playwright test"`.
+7. **Verify** the app is picked up and isolated:
+   `APP=shop npx playwright test --list` should show only `[shop]` and `[api]`.
+8. **Add it to CI** if it needs secrets or its own schedule (see the workflow file).
+
+If the app has a different test-id attribute, set it in the test file with
+`test.use({ testIdAttribute: '...' })`. If it has login roles, copy the pattern
+in `src/config/roles.ts` and `src/fixtures/index.ts`.
