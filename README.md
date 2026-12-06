@@ -1,5 +1,15 @@
 # Playwright + TypeScript QA Automation Framework
 
+![Tests](https://github.com/ajaygupta2608/script-assist-qa-automation-assignment/actions/workflows/tests.yml/badge.svg)
+
+## CI
+
+- Pull requests run `@smoke` tests. The nightly schedule (02:00 UTC) and manual runs run everything.
+- Successful full run: https://github.com/ajaygupta2608/script-assist-qa-automation-assignment/actions/runs/47643378075
+- Screenshot: ![CI green](docs/ci-green.png)
+- The HTML report is published as the `playwright-report` artifact. Traces and screenshots are uploaded as `test-results` on failure.
+- The yellow "Test has no assertions" annotations are a false positive: assertions live in page-object methods.
+
 UI tests (Sauce Demo), API tests (Restful-Booker), config-driven multi-app design and CI.
 
 ## Setup (under 5 minutes)
@@ -113,16 +123,6 @@ because projects are generated from `src/config/apps.ts`.
 If the app has a different test-id attribute, set it in the test file with
 `test.use({ testIdAttribute: '...' })`. If it has login roles, copy the pattern
 in `src/config/roles.ts` and `src/fixtures/index.ts`.
-
-![Tests](https://github.com/ajaygupta2608/script-assist-qa-automation-assignment/actions/workflows/tests.yml/badge.svg)
-
-## CI
-
-- Pull requests run `@smoke` tests. The nightly schedule (02:00 UTC) and manual runs run everything.
-- Successful full run: https://github.com/ajaygupta2608/script-assist-qa-automation-assignment/actions/runs/47643378075
-- Screenshot: ![CI green](docs/ci-green.png)
-- The HTML report is published as the `playwright-report` artifact. Traces and screenshots are uploaded as `test-results` on failure.
-- The yellow "Test has no assertions" annotations are a false positive: assertions live in page-object methods.
 
 ## Main design decisions
 
