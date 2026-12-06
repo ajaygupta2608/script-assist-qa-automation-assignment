@@ -16,14 +16,14 @@ On Windows PowerShell use `Copy-Item .env.example .env`.
 
 Then open `.env` and fill in the values:
 
-| Variable | Value |
-|---|---|
-| `UI_BASE_URL` | `https://www.saucedemo.com` |
+| Variable       | Value                                  |
+| -------------- | -------------------------------------- |
+| `UI_BASE_URL`  | `https://www.saucedemo.com`            |
 | `API_BASE_URL` | `https://restful-booker.herokuapp.com` |
-| `APP_USERNAME` | `standard_user` |
-| `APP_PASSWORD` | `secret_sauce` |
-| `API_USERNAME` | `admin` |
-| `API_PASSWORD` | `password123` |
+| `APP_USERNAME` | `standard_user`                        |
+| `APP_PASSWORD` | `secret_sauce`                         |
+| `API_USERNAME` | `admin`                                |
+| `API_PASSWORD` | `password123`                          |
 
 ## Run tests
 
@@ -50,12 +50,12 @@ Restful-Booker does not follow standard REST conventions. I probed each
 endpoint with `curl` before writing assertions, and the tests assert the
 observed behaviour. The expected statuses live in `src/api/quirks.ts`.
 
-| Endpoint | Standard behaviour | Observed behaviour | How the framework handles it |
-|---|---|---|---|
-| `POST /auth` (wrong credentials) | 401 | `200` with `{"reason":"Bad credentials"}` | Response is validated with a Zod schema, so a missing `token` fails fast with a clear error |
-| `DELETE /booking/:id` | 200 or 204 | `201` | Test asserts `201`, then confirms a follow-up GET returns `404` |
-| `POST /booking` (invalid payload) | 400 | `500` | Negative test asserts `500` and documents it |
-| `GET /ping` | 200 | `201` | Health check asserts `201` |
+| Endpoint                          | Standard behaviour | Observed behaviour                        | How the framework handles it                                                                |
+| --------------------------------- | ------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `POST /auth` (wrong credentials)  | 401                | `200` with `{"reason":"Bad credentials"}` | Response is validated with a Zod schema, so a missing `token` fails fast with a clear error |
+| `DELETE /booking/:id`             | 200 or 204         | `201`                                     | Test asserts `201`, then confirms a follow-up GET returns `404`                             |
+| `POST /booking` (invalid payload) | 400                | `500`                                     | Negative test asserts `500` and documents it                                                |
+| `GET /ping`                       | 200                | `201`                                     | Health check asserts `201`                                                                  |
 
 ## Problem user defects (Sauce Demo)
 
@@ -70,4 +70,4 @@ These are kept separate from the regular test count.
 - How to run by role and by app (Part 4)
 - Steps to onboard a third app (Part 4)
 - CI badge and link to a green run (Part 5)
-- Design decisions and what I would do with more time (end)
+- Design decisions and what I would do with more time (end)npm run format
