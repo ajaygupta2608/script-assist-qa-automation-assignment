@@ -21,7 +21,7 @@ export class LoginPage {
     await this.loginButton.click();
   }
 
-  async expectLoggedIn() {
-    await expect(this.page).toHaveURL(/inventory/);
+  async expectLoggedIn(timeout?: number) {
+    await expect(this.page).toHaveURL(/inventory/, { timeout });
   }
 }
