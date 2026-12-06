@@ -5,12 +5,14 @@ export class InventoryPage {
   readonly sortDropdown: Locator;
   readonly cartBadge: Locator;
   readonly cartLink: Locator;
+  readonly prices: Locator;
 
   constructor(private readonly page: Page) {
     this.items = page.getByTestId('inventory-item');
     this.sortDropdown = page.getByTestId('product-sort-container');
     this.cartBadge = page.getByTestId('shopping-cart-badge');
     this.cartLink = page.getByTestId('shopping-cart-link');
+    this.prices = page.getByTestId('inventory-item-price');
   }
 
   async goto() {
