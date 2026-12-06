@@ -4,11 +4,13 @@ export class LoginPage {
   readonly username: Locator;
   readonly password: Locator;
   readonly loginButton: Locator;
+  readonly error: Locator;
 
   constructor(private readonly page: Page) {
     this.username = page.getByPlaceholder('Username');
     this.password = page.getByPlaceholder('Password');
     this.loginButton = page.getByRole('button', { name: 'Login' });
+    this.error = page.getByTestId('error');
   }
 
   async goto() {
@@ -23,5 +25,9 @@ export class LoginPage {
 
   async expectLoggedIn(timeout?: number) {
     await expect(this.page).toHaveURL(/inventory/, { timeout });
+  }
+
+  async expectError(message: string | RegExp) {
+    await expect(this.error).toContainText(message);
   }
 }

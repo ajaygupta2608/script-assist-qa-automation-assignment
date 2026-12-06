@@ -1,33 +1,23 @@
-import { Page, Locator, expect } from '@playwright/test';
+import { test } from '../../src/fixtures';
+import { env } from '../../src/config/env';
+import { roles } from '../../src/config/roles';
 
-export class LoginPage {
-  readonly username: Locator;
-  readonly password: Locator;
-  readonly loginButton: Locator;
-  readonly error: Locator;
+test.describe('login', () => {
+  test('valid credentials log the user in @smoke', async ({ loginPage }) => {
+    await loginPage.goto();
+    await loginPage.login(roles.standard, env.password);
+    await loginPage.expectLoggedIn();
+  });
 
-  constructor(private readonly page: Page) {
-    this.username = page.getByPlaceholder('Username');
-    this.password = page.getByPlaceholder('Password');
-    this.loginButton = page.getByRole('button', { name: 'Login' });
-    this.error = page.getByTestId('error');
-  }
+  test('invalid credentials show an error @regression', async ({ loginPage }) => {
+    await loginPage.goto();
+    await loginPage.login(roles.standard, 'wrong_password');
+    await loginPage.expectError('Username and password do not match');
+  });
 
-  async goto() {
-    await this.page.goto('/');
-  }
-
-  async login(user: string, pass: string) {
-    await this.username.fill(user);
-    await this.password.fill(pass);
-    await this.loginButton.click();
-  }
-
-  async expectLoggedIn(timeout?: number) {
-    await expect(this.page).toHaveURL(/inventory/, { timeout });
-  }
-
-  async expectError(message: string | RegExp) {
-    await expect(this.error).toContainText(message);
-  }
-}
+  test('locked out user cannot log in @regression', async ({ loginPage }) => {
+    await loginPage.goto();
+    await loginPage.login('locked_out_user', env.password);
+    await loginPage.expectError('this user has been locked out');
+  });
+});
